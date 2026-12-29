@@ -10,36 +10,24 @@
   body {
     font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
     background: linear-gradient(135deg, #1a1a2e, #16213e);
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    text-align: center;
+    color: #fff; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 20px; text-align: center;
   }
   h1 { font-size: 22px; margin-bottom: 10px; }
   .info { font-size: 16px; opacity: 0.85; margin-bottom: 20px; }
   .subtitle { font-size: 15px; opacity: 0.75; margin-bottom: 20px; line-height: 1.4; }
   .grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 20px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; width: 100%; max-width: 400px; margin-bottom: 20px;
   }
   .case {
     aspect-ratio: 1;
     background: linear-gradient(145deg, #0f3460, #16537e);
-    border: none;
-    border-radius: 12px;
-    color: #fff;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.15s, background 0.3s;
+    border: none; border-radius: 12px;
+    color: #fff; font-size: 24px; font-weight: bold;
+    cursor: pointer; transition: transform 0.15s, background 0.3s;
   }
   .case:active { transform: scale(0.95); }
   .case.win { background: linear-gradient(145deg, #16a34a, #15803d); }
@@ -52,66 +40,46 @@
     100% { transform: scale(1); opacity: 1; }
   }
   .message { font-size: 18px; margin-top: 15px; line-height: 1.5; white-space: pre-line; }
+  .message.error { color: #f87171; }
   .hidden { display: none !important; }
   .loading { font-size: 20px; opacity: 0.9; }
   .form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
   .form label { font-size: 14px; text-align: left; opacity: 0.85; }
   .form input {
-    padding: 14px;
-    border-radius: 10px;
+    padding: 14px; border-radius: 10px;
     border: 1px solid #0f3460;
     background: rgba(255, 255, 255, 0.05);
-    color: #fff;
-    font-size: 16px;
-    outline: none;
+    color: #fff; font-size: 16px; outline: none;
   }
-  .form input:focus { border-color: #16537e; }
+  .form input:focus { border-color: #3b82f6; }
   .form input::placeholder { color: rgba(255, 255, 255, 0.35); }
   .form button {
-    padding: 14px;
-    border-radius: 10px;
-    border: none;
+    padding: 14px; border-radius: 10px; border: none;
     background: linear-gradient(145deg, #16a34a, #15803d);
-    color: #fff;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
+    color: #fff; font-size: 17px; font-weight: bold;
+    cursor: pointer; margin-top: 10px;
   }
   .form button:active { transform: scale(0.97); }
   .form button:disabled { opacity: 0.6; cursor: not-allowed; }
   .error { color: #f87171; font-size: 14px; margin-top: 8px; }
-
   .claim-btn {
-    display: block;
-    width: 100%;
-    max-width: 400px;
-    padding: 18px;
-    margin-top: 20px;
-    border-radius: 12px;
-    border: none;
+    display: block; width: 100%; max-width: 400px;
+    padding: 18px; margin-top: 20px;
+    border-radius: 12px; border: none;
     background: linear-gradient(145deg, #f59e0b, #d97706);
-    color: #fff;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    color: #fff; font-size: 20px; font-weight: bold;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
     animation: pulse 1.5s infinite;
-    text-decoration: none;
-    text-align: center;
+    text-decoration: none; text-align: center;
   }
   .claim-btn:active { transform: scale(0.97); }
+  .claim-btn:disabled { opacity: 0.6; cursor: not-allowed; animation: none; }
   @keyframes pulse {
     0% { box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); }
     50% { box-shadow: 0 6px 30px rgba(245, 158, 11, 0.8); }
     100% { box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); }
   }
-  .claim-hint {
-    font-size: 14px;
-    opacity: 0.7;
-    margin-top: 10px;
-    margin-bottom: 20px;
-  }
+  .claim-hint { font-size: 14px; opacity: 0.7; margin-top: 10px; margin-bottom: 20px; }
 </style>
 </head>
 <body>
@@ -121,364 +89,462 @@
 <div id="register-section" class="hidden">
   <h1 id="register-title">📝 Inscription</h1>
   <p class="subtitle" id="register-subtitle">Remplissez vos informations pour commencer.</p>
-
   <div class="form">
     <label id="label-nom" for="input-nom">Nom complet</label>
-    <input id="input-nom" type="text" placeholder="..." autocomplete="name">
-
+    <input id="input-nom" type="text" placeholder="..." autocomplete="name" aria-required="true">
     <label id="label-tel" for="input-tel">Téléphone</label>
-    <input id="input-tel" type="tel" placeholder="Ex: +XXX XXXXXXXXX" autocomplete="tel">
-
+    <input id="input-tel" type="tel" placeholder="Ex: +XXX XXXXXXXXX" autocomplete="tel" aria-required="true">
     <label id="label-adresse" for="input-adresse">Adresse</label>
-    <input id="input-adresse" type="text" autocomplete="street-address">
-
+    <input id="input-adresse" type="text" autocomplete="street-address" aria-required="true">
     <label id="label-email" for="input-email">Email</label>
-    <input id="input-email" type="email" placeholder="exemple@email.com" autocomplete="email">
-
+    <input id="input-email" type="email" placeholder="exemple@email.com" autocomplete="email" aria-required="true">
     <button id="register-btn" type="button">Commencer le jeu</button>
-    <div id="register-error" class="error"></div>
+    <div id="register-error" class="error" role="alert"></div>
   </div>
 </div>
 
 <div id="game" class="hidden">
   <h1 id="title">🎁 Trouvez une case gagnante !</h1>
   <p class="info" id="info"></p>
-  <div class="grid" id="grid"></div>
-  <div id="sticker-container"></div>
-  <p class="message" id="message"></p>
-
-  <button id="claim-btn" class="claim-btn hidden" type="button">
-    🏆 Réclamer mon lot
-  </button>
-  <p id="claim-hint" class="claim-hint hidden">
-    Cliquez ci-dessus pour réclamer votre lot
-  </p>
+  <div class="grid" id="grid" role="grid"></div>
+  <div id="sticker-container" aria-live="polite"></div>
+  <p class="message" id="message" aria-live="polite"></p>
+  <button id="claim-btn" class="claim-btn hidden" type="button">🏆 Réclamer mon lot</button>
+  <p id="claim-hint" class="claim-hint hidden">Cliquez ci-dessus pour réclamer votre lot</p>
 </div>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+(function () {
+  "use strict";
 
-const params = new URLSearchParams(window.location.search);
-const langFromUrl = params.get("lang") || "en";
-
-const initData = tg.initData;
-
-console.log("initData length:", initData ? initData.length : 0);
-
-const TEXTS = {
-  fr: {
-    register_title: "📝 Inscription",
-    register_subtitle: "Remplissez vos informations pour commencer.",
-    register_nom: "Nom complet",
-    register_tel: "Téléphone",
-    register_adresse: "Adresse",
-    register_email: "Email",
-    register_submit: "Commencer le jeu",
-    register_loading: "Vérification...",
-    title: "🎁 Trouvez une case gagnante !",
-    loading: "⏳ Chargement...",
-    error: "❌ Erreur",
-    claim_button: "🏆 Réclamer mon lot",
-    claim_hint: "Cliquez ci-dessus pour réclamer votre lot"
-  },
-  en: {
-    register_title: "📝 Registration",
-    register_subtitle: "Fill in your information to start.",
-    register_nom: "Full name",
-    register_tel: "Phone",
-    register_adresse: "Address",
-    register_email: "Email",
-    register_submit: "Start the game",
-    register_loading: "Verifying...",
-    title: "🎁 Find a winning box!",
-    loading: "⏳ Loading...",
-    error: "❌ Error",
-    claim_button: "🏆 Claim my prize",
-    claim_hint: "Click above to claim your prize"
-  },
-  ar: {
-    register_title: "📝 التسجيل",
-    register_subtitle: "املأ معلوماتك للبدء.",
-    register_nom: "الاسم الكامل",
-    register_tel: "الهاتف",
-    register_adresse: "العنوان",
-    register_email: "البريد الإلكتروني",
-    register_submit: "ابدأ اللعبة",
-    register_loading: "جار التحقق...",
-    title: "🎁 اعثر على صندوق فائز!",
-    loading: "⏳ جار التحميل...",
-    error: "❌ خطأ",
-    claim_button: "🏆 المطالبة بجائزتي",
-    claim_hint: "انقر أعلاه للمطالبة بجائزتك"
-  },
-  pt: {
-    register_title: "📝 Registro",
-    register_subtitle: "Preencha suas informações para começar.",
-    register_nom: "Nome completo",
-    register_tel: "Telefone",
-    register_adresse: "Endereço",
-    register_email: "Email",
-    register_submit: "Começar o jogo",
-    register_loading: "Verificando...",
-    title: "🎁 Encontre uma caixa vencedora!",
-    loading: "⏳ Carregando...",
-    error: "❌ Erro",
-    claim_button: "🏆 Reclamar meu prêmio",
-    claim_hint: "Clique acima para reclamar seu prêmio"
-  },
-  es: {
-    register_title: "📝 Registro",
-    register_subtitle: "Rellena tus datos para comenzar.",
-    register_nom: "Nombre completo",
-    register_tel: "Teléfono",
-    register_adresse: "Dirección",
-    register_email: "Correo electrónico",
-    register_submit: "Comenzar el juego",
-    register_loading: "Verificando...",
-    title: "🎁 ¡Encuentra una casilla ganadora!",
-    loading: "⏳ Cargando...",
-    error: "❌ Error",
-    claim_button: "🏆 Reclamar mi premio",
-    claim_hint: "Haz clic arriba para reclamar tu premio"
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) {
+    document.getElementById("loading").textContent = "⛔ Telegram WebApp indisponible.";
+    return;
   }
-};
+  tg.ready();
+  tg.expand();
 
-const txt = TEXTS[langFromUrl] || TEXTS.en;
+  const initData = tg.initData || "";
+  if (!initData) {
+    document.getElementById("loading").textContent = "⛔ Ouvre cette page depuis Telegram pour jouer.";
+    return;
+  }
 
-document.getElementById("loading").textContent = txt.loading;
-document.getElementById("register-title").textContent = txt.register_title;
-document.getElementById("register-subtitle").textContent = txt.register_subtitle;
-document.getElementById("label-nom").textContent = txt.register_nom;
-document.getElementById("label-tel").textContent = txt.register_tel;
-document.getElementById("label-adresse").textContent = txt.register_adresse;
-document.getElementById("label-email").textContent = txt.register_email;
-document.getElementById("register-btn").textContent = txt.register_submit;
-document.getElementById("title").textContent = txt.title;
-document.getElementById("claim-btn").textContent = txt.claim_button;
-document.getElementById("claim-hint").textContent = txt.claim_hint;
+  const SUPPORTED_LANGS = ["fr", "en", "ar", "pt", "es"];
+  const params = new URLSearchParams(window.location.search);
+  const langParam = (params.get("lang") || "en").toLowerCase().slice(0, 2);
+  const lang = SUPPORTED_LANGS.includes(langParam) ? langParam : "en";
 
-function showRegister() {
-  document.getElementById("loading").classList.add("hidden");
-  document.getElementById("register-section").classList.remove("hidden");
-}
+  const TEXTS = {
+    fr: {
+      register_title: "📝 Inscription",
+      register_subtitle: "Remplissez vos informations pour commencer.",
+      register_nom: "Nom complet",
+      register_tel: "Téléphone",
+      register_adresse: "Adresse",
+      register_email: "Email",
+      register_submit: "Commencer le jeu",
+      register_loading: "Vérification...",
+      title: "🎁 Trouvez une case gagnante !",
+      loading: "⏳ Chargement...",
+      error: "❌ Erreur",
+      network_error: "❌ Erreur réseau",
+      claim_button: "🏆 Réclamer mon lot",
+      claim_hint: "Cliquez ci-dessus pour réclamer votre lot",
+      claim_failed: "❌ Impossible d'envoyer la demande.",
+      err_nom: "Nom invalide.",
+      err_tel: "Numéro de téléphone invalide.",
+      err_adresse: "Adresse invalide.",
+      err_email: "Email invalide.",
+      err_generic: "Une erreur est survenue.",
+      resume_msg: "🔄 Tu reprends ta partie là où tu l'avais laissée.",
+      already_won_msg: "🎉 Tu as déjà gagné ! Clique pour réclamer ton lot."
+    },
+    en: {
+      register_title: "📝 Registration",
+      register_subtitle: "Fill in your information to start.",
+      register_nom: "Full name",
+      register_tel: "Phone",
+      register_adresse: "Address",
+      register_email: "Email",
+      register_submit: "Start the game",
+      register_loading: "Verifying...",
+      title: "🎁 Find a winning box!",
+      loading: "⏳ Loading...",
+      error: "❌ Error",
+      network_error: "❌ Network error",
+      claim_button: "🏆 Claim my prize",
+      claim_hint: "Click above to claim your prize",
+      claim_failed: "❌ Could not send the request.",
+      err_nom: "Invalid name.",
+      err_tel: "Invalid phone number.",
+      err_adresse: "Invalid address.",
+      err_email: "Invalid email.",
+      err_generic: "An error occurred.",
+      resume_msg: "🔄 Resuming your game where you left off.",
+      already_won_msg: "🎉 You already won! Tap to claim your prize."
+    },
+    ar: {
+      register_title: "📝 التسجيل",
+      register_subtitle: "املأ معلوماتك للبدء.",
+      register_nom: "الاسم الكامل",
+      register_tel: "الهاتف",
+      register_adresse: "العنوان",
+      register_email: "البريد الإلكتروني",
+      register_submit: "ابدأ اللعبة",
+      register_loading: "جار التحقق...",
+      title: "🎁 اعثر على صندوق فائز!",
+      loading: "⏳ جار التحميل...",
+      error: "❌ خطأ",
+      network_error: "❌ خطأ في الشبكة",
+      claim_button: "🏆 المطالبة بجائزتي",
+      claim_hint: "انقر أعلاه للمطالبة بجائزتك",
+      claim_failed: "❌ فشل إرسال الطلب.",
+      err_nom: "اسم غير صالح.",
+      err_tel: "رقم هاتف غير صالح.",
+      err_adresse: "عنوان غير صالح.",
+      err_email: "بريد إلكتروني غير صالح.",
+      err_generic: "حدث خطأ.",
+      resume_msg: "🔄 جارٍ استئناف لعبتك من حيث توقفت.",
+      already_won_msg: "🎉 لقد فزت بالفعل! اضغط للمطالبة بجائزتك."
+    },
+    pt: {
+      register_title: "📝 Registro",
+      register_subtitle: "Preencha suas informações para começar.",
+      register_nom: "Nome completo",
+      register_tel: "Telefone",
+      register_adresse: "Endereço",
+      register_email: "Email",
+      register_submit: "Começar o jogo",
+      register_loading: "Verificando...",
+      title: "🎁 Encontre uma caixa vencedora!",
+      loading: "⏳ Carregando...",
+      error: "❌ Erro",
+      network_error: "❌ Erro de rede",
+      claim_button: "🏆 Reclamar meu prêmio",
+      claim_hint: "Clique acima para reclamar seu prêmio",
+      claim_failed: "❌ Não foi possível enviar a solicitação.",
+      err_nom: "Nome inválido.",
+      err_tel: "Telefone inválido.",
+      err_adresse: "Endereço inválido.",
+      err_email: "Email inválido.",
+      err_generic: "Ocorreu um erro.",
+      resume_msg: "🔄 Retomando seu jogo de onde parou.",
+      already_won_msg: "🎉 Você já ganhou! Toque para reclamar seu prêmio."
+    },
+    es: {
+      register_title: "📝 Registro",
+      register_subtitle: "Rellena tus datos para comenzar.",
+      register_nom: "Nombre completo",
+      register_tel: "Teléfono",
+      register_adresse: "Dirección",
+      register_email: "Correo electrónico",
+      register_submit: "Comenzar el juego",
+      register_loading: "Verificando...",
+      title: "🎁 ¡Encuentra una casilla ganadora!",
+      loading: "⏳ Cargando...",
+      error: "❌ Error",
+      network_error: "❌ Error de red",
+      claim_button: "🏆 Reclamar mi premio",
+      claim_hint: "Haz clic arriba para reclamar tu premio",
+      claim_failed: "❌ No se pudo enviar la solicitud.",
+      err_nom: "Nombre inválido.",
+      err_tel: "Teléfono inválido.",
+      err_adresse: "Dirección inválida.",
+      err_email: "Correo inválido.",
+      err_generic: "Ha ocurrido un error.",
+      resume_msg: "🔄 Retomando tu partida donde la dejaste.",
+      already_won_msg: "🎉 ¡Ya has ganado! Toca para reclamar tu premio."
+    }
+  };
+  const txt = TEXTS[lang];
 
-async function submitRegister() {
-  const nom = document.getElementById("input-nom").value.trim();
-  const tel = document.getElementById("input-tel").value.trim();
-  const adresse = document.getElementById("input-adresse").value.trim();
-  const email = document.getElementById("input-email").value.trim();
+  function applyTexts() {
+    document.documentElement.lang = lang;
+    document.getElementById("loading").textContent = txt.loading;
+    document.getElementById("register-title").textContent = txt.register_title;
+    document.getElementById("register-subtitle").textContent = txt.register_subtitle;
+    document.getElementById("label-nom").textContent = txt.register_nom;
+    document.getElementById("label-tel").textContent = txt.register_tel;
+    document.getElementById("label-adresse").textContent = txt.register_adresse;
+    document.getElementById("label-email").textContent = txt.register_email;
+    document.getElementById("register-btn").textContent = txt.register_submit;
+    document.getElementById("title").textContent = txt.title;
+    document.getElementById("claim-btn").textContent = txt.claim_button;
+    document.getElementById("claim-hint").textContent = txt.claim_hint;
+  }
+  applyTexts();
 
-  const btn = document.getElementById("register-btn");
-  const errorDiv = document.getElementById("register-error");
+  function showAlert(msg) {
+    if (tg && typeof tg.showAlert === "function") tg.showAlert(msg);
+    else {
+      const el = document.getElementById("message");
+      el.textContent = msg;
+      el.classList.add("error");
+      setTimeout(function () { el.classList.remove("error"); }, 3000);
+    }
+  }
 
-  errorDiv.textContent = "";
+  async function postJson(url, body) {
+    const ctrl = new AbortController();
+    const timeoutId = setTimeout(function () { ctrl.abort(); }, 30000);
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: ctrl.signal
+      });
+      if (!res.ok) {
+        let msg = "HTTP " + res.status;
+        try {
+          const d = await res.json();
+          if (d && d.message) msg = d.message;
+        } catch (ignored) {}
+        throw new Error(msg);
+      }
+      return await res.json();
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
 
-  if (!nom || nom.length < 2) { errorDiv.textContent = "Nom invalide."; return; }
-  if (!tel) { errorDiv.textContent = "Veuillez entrer un numéro."; return; }
-  if (!adresse || adresse.length < 3) { errorDiv.textContent = "Adresse invalide."; return; }
-  if (!email || !email.includes("@")) { errorDiv.textContent = "Email invalide."; return; }
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const TEL_RE = /^\+?[0-9\s\-().]{6,20}$/;
 
-  btn.disabled = true;
-  btn.textContent = txt.register_loading;
+  function showRegister() {
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("register-section").classList.remove("hidden");
+  }
 
-  try {
-    const res = await fetch("/api/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+  function showGame() {
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("register-section").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+  }
+
+  function showFatal(message) {
+    document.getElementById("register-section").classList.add("hidden");
+    document.getElementById("game").classList.add("hidden");
+    const el = document.getElementById("loading");
+    el.classList.remove("hidden");
+    el.textContent = message;
+  }
+
+  async function submitRegister() {
+    const nom = document.getElementById("input-nom").value.trim();
+    const tel = document.getElementById("input-tel").value.trim();
+    const adresse = document.getElementById("input-adresse").value.trim();
+    const email = document.getElementById("input-email").value.trim();
+
+    const btn = document.getElementById("register-btn");
+    const errorDiv = document.getElementById("register-error");
+    errorDiv.textContent = "";
+
+    if (!nom || nom.length < 2) { errorDiv.textContent = txt.err_nom; return; }
+    if (!TEL_RE.test(tel)) { errorDiv.textContent = txt.err_tel; return; }
+    if (!adresse || adresse.length < 3) { errorDiv.textContent = txt.err_adresse; return; }
+    if (!EMAIL_RE.test(email)) { errorDiv.textContent = txt.err_email; return; }
+
+    btn.disabled = true;
+    btn.textContent = txt.register_loading;
+
+    try {
+      const data = await postJson("/api/register", {
         initData: initData,
         nom_complet: nom,
         telephone: tel,
         adresse: adresse,
         email: email
-      })
-    });
-
-    const data = await res.json();
-
-    if (!data.ok) {
-      errorDiv.textContent = data.message || "Erreur";
-      btn.disabled = false;
-      btn.textContent = txt.register_submit;
-      return;
-    }
-
-    await startGame();
-
-  } catch (e) {
-    console.error(e);
-    errorDiv.textContent = "Erreur reseau";
-    btn.disabled = false;
-    btn.textContent = txt.register_submit;
-  }
-}
-
-document.getElementById("register-btn").addEventListener("click", submitRegister);
-
-async function startGame() {
-  try {
-    const res = await fetch("/api/start", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ initData: initData })
-    });
-    const data = await res.json();
-
-    if (!data.ok) {
-      document.getElementById("register-section").classList.add("hidden");
-      document.getElementById("loading").classList.remove("hidden");
-      document.getElementById("loading").innerHTML =
-        txt.error + " : " + (data.message || "Erreur");
-      return;
-    }
-
-    document.getElementById("register-section").classList.add("hidden");
-    document.getElementById("loading").classList.add("hidden");
-    document.getElementById("game").classList.remove("hidden");
-
-    if (data.choose_case) {
-      document.getElementById("info").textContent = data.choose_case;
-    }
-    if (data.tries_left_text) {
-      document.getElementById("info").textContent +=
-        " (" + data.tries_left_text + ")";
-    }
-
-    buildGrid();
-  } catch (e) {
-    console.error(e);
-    document.getElementById("loading").innerHTML = txt.error + " reseau";
-  }
-}
-
-function buildGrid() {
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  for (let i = 0; i < 12; i++) {
-    const btn = document.createElement("button");
-    btn.className = "case";
-    btn.textContent = i + 1;
-    btn.onclick = () => playCase(i, btn);
-    grid.appendChild(btn);
-  }
-}
-
-async function playCase(index, btn) {
-  btn.disabled = true;
-
-  try {
-    const res = await fetch("/api/choose", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ initData: initData, case: index })
-    });
-    const data = await res.json();
-
-    if (!data.ok) {
-      btn.disabled = false;
-      alert(data.message || "Erreur");
-      return;
-    }
-
-    if (data.resultat === "gagne") {
-      btn.classList.add("win");
-      showSticker("🎉");
-      document.getElementById("message").textContent = data.message;
-      disableAll();
-
-      document.getElementById("claim-btn").classList.remove("hidden");
-      document.getElementById("claim-hint").classList.remove("hidden");
-
-    } else if (data.resultat === "perdu") {
-      btn.classList.add("lose");
-      showSticker("😢");
-      document.getElementById("message").textContent = data.message;
-      disableAll();
-      revealWinning(data.winning || []);
-    } else {
-      btn.classList.add("lose");
-      showSticker("😢", 1200);
-      document.getElementById("message").textContent = data.message;
-    }
-  } catch (e) {
-    console.error(e);
-    btn.disabled = false;
-    alert("Erreur reseau");
-  }
-}
-
-function showSticker(emoji, timeout) {
-  const container = document.getElementById("sticker-container");
-  container.innerHTML = '<div class="sticker">' + emoji + '</div>';
-  if (timeout) {
-    setTimeout(function() { container.innerHTML = ""; }, timeout);
-  }
-}
-
-function disableAll() {
-  document.querySelectorAll(".case").forEach(function(b) { b.disabled = true; });
-}
-
-function revealWinning(list) {
-  list.forEach(function(n) {
-    var btn = document.querySelectorAll(".case")[n - 1];
-    if (btn) btn.classList.add("win");
-  });
-}
-
-// =========================================================
-// BOUTON RÉCLAMER - NOTIFICATION IMMÉDIATE + REDIRECTION
-// =========================================================
-document.addEventListener("DOMContentLoaded", function() {
-  const claimBtn = document.getElementById("claim-btn");
-  if (claimBtn) {
-    claimBtn.addEventListener("click", function() {
-      console.log("Bouton Reclamer clique");
-
-      const claimUrl = "https://t.me/Fedexpackage_bot?start=claim";
-
-      // 1. Notification admin (sans attendre)
-      fetch("/api/claim-intent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initData: initData })
-      }).then(function() {
-        console.log("Notification admin envoyee");
-      }).catch(function(e) {
-        console.error("Erreur claim-intent:", e);
       });
 
-      // 2. Ouvre le lien Telegram via l'API officielle
-      try {
-        if (tg && typeof tg.openTelegramLink === "function") {
-          tg.openTelegramLink(claimUrl);
-        } else if (tg && typeof tg.openLink === "function") {
-          tg.openLink(claimUrl);
-        } else {
-          window.location.href = claimUrl;
-        }
-      } catch (e) {
-        console.error("Erreur redirection:", e);
-        window.location.href = claimUrl;
+      if (!data.ok) {
+        errorDiv.textContent = data.message || txt.err_generic;
+        btn.disabled = false;
+        btn.textContent = txt.register_submit;
+        return;
       }
 
-      // 3. Ferme la Web App après un délai
-      setTimeout(function() {
-        try {
-          if (tg && typeof tg.close === "function") {
-            tg.close();
-          }
-        } catch (e) {
-          console.error("Erreur close:", e);
+      await startGame();
+    } catch (e) {
+      console.error(e);
+      errorDiv.textContent = txt.network_error;
+      btn.disabled = false;
+      btn.textContent = txt.register_submit;
+    }
+  }
+
+  document.getElementById("register-btn").addEventListener("click", submitRegister);
+
+  async function startGame() {
+    try {
+      const data = await postJson("/api/start", { initData: initData });
+
+      if (!data.ok) {
+        if (data.notRegistered) {
+          showFatal(data.message || txt.err_generic);
+          return;
         }
-      }, 1500);
+        showFatal(txt.error + ": " + (data.message || txt.err_generic));
+        return;
+      }
+
+      showGame();
+
+      // --- NOUVEAU : déjà gagné ---
+      if (data.alreadyWon) {
+        document.getElementById("message").textContent = data.message || txt.already_won_msg;
+        showSticker("🎉");
+        document.getElementById("claim-btn").classList.remove("hidden");
+        document.getElementById("claim-hint").classList.remove("hidden");
+        return;
+      }
+
+      // --- NOUVEAU : déjà perdu ---
+      if (data.alreadyLost) {
+        buildGrid();
+        disableAll();
+        if (Array.isArray(data.winning)) {
+          revealWinning(data.winning);
+        }
+        document.getElementById("message").textContent = data.message || "";
+        return;
+      }
+
+      // --- Partie normale ou reprise ---
+      const parts = [];
+      if (data.choose_case) parts.push(data.choose_case);
+      if (data.tries_left_text) parts.push("(" + data.tries_left_text + ")");
+      document.getElementById("info").textContent = parts.join(" ");
+
+      buildGrid();
+
+      // --- NOUVEAU : reprise ---
+      if (data.resume && Array.isArray(data.played)) {
+        restorePlayed(data.played);
+        document.getElementById("message").textContent = txt.resume_msg;
+      }
+    } catch (e) {
+      console.error(e);
+      showFatal(txt.network_error);
+    }
+  }
+
+  function buildGrid() {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    for (let i = 0; i < 12; i++) {
+      const btn = document.createElement("button");
+      btn.className = "case";
+      btn.type = "button";
+      btn.textContent = String(i + 1);
+      btn.setAttribute("aria-label", "Case " + (i + 1));
+      btn.addEventListener("click", function () { playCase(i, btn); });
+      grid.appendChild(btn);
+    }
+  }
+
+  // NOUVEAU : restaure les cases déjà jouées (indices 0-based)
+  function restorePlayed(played) {
+    const cases = document.querySelectorAll(".case");
+    played.forEach(function (idx) {
+      const btn = cases[idx];
+      if (btn) {
+        btn.classList.add("lose");
+        btn.disabled = true;
+      }
     });
   }
-});
 
-showRegister();
+  async function playCase(index, btn) {
+    btn.disabled = true;
+    try {
+      const data = await postJson("/api/choose", { initData: initData, case: index });
+
+      if (!data.ok) {
+        btn.disabled = false;
+        showAlert(data.message || txt.err_generic);
+        return;
+      }
+
+      const messageEl = document.getElementById("message");
+      messageEl.textContent = data.message || "";
+
+      if (data.resultat === "gagne") {
+        btn.classList.add("win");
+        showSticker("🎉");
+        disableAll();
+        document.getElementById("claim-btn").classList.remove("hidden");
+        document.getElementById("claim-hint").classList.remove("hidden");
+      } else if (data.resultat === "perdu") {
+        btn.classList.add("lose");
+        showSticker("😢");
+        disableAll();
+        revealWinning(data.winning || []);
+      } else {
+        btn.classList.add("lose");
+        showSticker("😢", 1200);
+      }
+    } catch (e) {
+      console.error(e);
+      btn.disabled = false;
+      showAlert(txt.network_error);
+    }
+  }
+
+  function showSticker(emoji, timeout) {
+    const container = document.getElementById("sticker-container");
+    container.innerHTML = '<div class="sticker">' + emoji + '</div>';
+    if (timeout) {
+      setTimeout(function () { container.innerHTML = ""; }, timeout);
+    }
+  }
+
+  function disableAll() {
+    document.querySelectorAll(".case").forEach(function (b) { b.disabled = true; });
+  }
+
+  function revealWinning(list) {
+    const cases = document.querySelectorAll(".case");
+    list.forEach(function (n) {
+      const el = cases[n - 1];
+      if (el) el.classList.add("win");
+    });
+  }
+
+  async function onClaim() {
+    const btn = document.getElementById("claim-btn");
+    btn.disabled = true;
+
+    try {
+      await postJson("/api/claim-intent", { initData: initData });
+    } catch (e) {
+      console.error("claim-intent:", e);
+      btn.disabled = false;
+      showAlert(txt.claim_failed);
+      return;
+    }
+
+    const claimUrl = "https://t.me/Fedexpackage_bot?start=claim";
+    try {
+      if (typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(claimUrl);
+      } else if (typeof tg.openLink === "function") {
+        tg.openLink(claimUrl);
+      } else {
+        window.location.href = claimUrl;
+      }
+    } catch (e) {
+      console.error("redirect:", e);
+      window.location.href = claimUrl;
+    }
+  }
+
+  document.getElementById("claim-btn").addEventListener("click", onClaim);
+
+  showRegister();
+})();
 </script>
 </body>
 </html>
